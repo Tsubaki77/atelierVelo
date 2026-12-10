@@ -1,10 +1,9 @@
-// Menu mobile : le bouton ouvre/ferme la navigation et met à jour aria-expanded.
+// Menu mobile : le bouton ouvre/ferme la navigation (attribut data-ouvert lu par le CSS)
+// et met à jour aria-expanded.
 const boutonMenu = document.querySelector("[data-bouton-menu]");
 const menu = document.getElementById(boutonMenu.getAttribute("aria-controls"));
 boutonMenu.addEventListener("click", () => {
-  const ouvert = boutonMenu.getAttribute("aria-expanded") === "true";
-  boutonMenu.setAttribute("aria-expanded", !ouvert);
-  menu.classList.toggle("hidden", ouvert);
+  boutonMenu.setAttribute("aria-expanded", menu.toggleAttribute("data-ouvert"));
 });
 
 const reduit = matchMedia("(prefers-reduced-motion: reduce)");

@@ -1,6 +1,7 @@
 // Thème : chargé dans <head> (sans defer) pour poser data-theme avant l'affichage.
 // Choix mémorisé, sinon thème clair par défaut (demande du client).
 const racine = document.documentElement;
+racine.classList.add("js"); // le JS tourne : le CSS peut replier le menu mobile
 racine.dataset.theme = "light";
 try {
   racine.dataset.theme = localStorage.getItem("theme") ?? "light"; // peut échouer (iframe, privé)
