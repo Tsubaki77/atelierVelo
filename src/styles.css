@@ -103,6 +103,7 @@
   --default-transition-duration: 200ms;
   --ease-*: initial;
   --ease-doux: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-entete: ease; /* apparition de la barre de navigation */
 
   /* Carrousel (composant en CSS natif) */
   --carrousel-carte: 15rem;
@@ -207,7 +208,7 @@
 
   @supports (animation-timeline: scroll()) {
     .entete-sur-video {
-      animation: entete-apparait linear both;
+      animation: entete-apparait var(--ease-entete) both;
       animation-timeline: scroll(root);
       animation-range: 0 calc(var(--spacing) * 24);
     }
