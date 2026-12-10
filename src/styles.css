@@ -59,6 +59,7 @@
   --color-sur-accent: var(--color-noir); /* texte posé sur l'accent — 18:1 */
   --color-accent-2: var(--color-lilas); /* fond secondaire (bandeaux) */
   --color-focus: var(--color-noir);
+  --color-erreur: #b00020; /* 7.4:1 sur blanc */
 
   /* Typographie */
   --font-*: initial;
@@ -130,6 +131,7 @@
     --color-sur-accent: var(--color-noir);
     --color-accent-2: var(--color-lilas);
     --color-focus: var(--color-lime);
+    --color-erreur: #ff8a80; /* 9.6:1 sur noir */
   }
 
   html {
@@ -183,6 +185,11 @@
   }
   .btn-secondaire {
     @apply border-2 border-encre text-encre;
+  }
+
+  /* Champ de formulaire : répété sur chaque input/select/textarea */
+  .champ {
+    @apply w-full rounded-sm border-2 border-contour bg-fond px-4 py-3 text-encre user-invalid:border-erreur;
   }
 
   /* ------------------------------------------------------------------------
@@ -247,7 +254,6 @@
     font-family: var(--font-titre);
     font-size: var(--text-5xl);
     line-height: var(--text-5xl--line-height);
-    opacity: 0.25;
   }
 
   .carrousel__titre {

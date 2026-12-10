@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>vélo · Atelier vélo participatif</title>
+    <meta
+      name="description"
+      content="Atelier vélo associatif : apprenez à réparer et entretenir votre vélo avec nos bénévoles."
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/bebas-neue-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="dist/styles.css" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <script src="js/theme.js"></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      class="sr-only rounded-sm bg-accent px-4 py-2 text-sur-accent focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+      href="#contenu"
+      >Aller au contenu</a
+    >
+
+    <header class="border-b border-contour">
+      <div
+        class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3"
+      >
+        <a class="text-encre" href="index.html">
+          <svg class="h-10 w-auto" viewBox="62 88 168 68" aria-hidden="true" focusable="false">
+            <g
+              fill="none"
+              stroke="currentColor"
+              stroke-width="8.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M70 114 L88 145.5 L106 114" />
+              <path d="M130.5 95.5 H144" />
+              <path d="M137 130 L148 116.2 A17.6 17.6 0 1 0 149.4 142.8" />
+              <path d="M166.5 96 V148" />
+              <circle cx="203.3" cy="130.4" r="17.7" />
+              <path d="M185 96 H202.5 V130" />
+            </g>
+          </svg>
+          <span class="sr-only">vélo, atelier associatif : accueil</span>
+        </a>
+
+        <div class="flex items-center gap-2 md:order-last">
+          <button
+            class="grid size-11 cursor-pointer place-items-center rounded-full border-2 border-encre text-encre"
+            type="button"
+            aria-pressed="false"
+            data-bascule-theme
+          >
+            <svg class="size-5" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+            </svg>
+            <span class="sr-only">Thème sombre</span>
+          </button>
+          <button
+            class="cursor-pointer rounded-full border-2 border-encre px-4 py-2 font-bold md:hidden"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-principal"
+            data-bouton-menu
+          >
+            Menu
+          </button>
+        </div>
+
+        <nav class="w-full md:w-auto" aria-label="Navigation principale">
+          <ul class="hidden flex-col pb-2 md:flex md:flex-row md:gap-8 md:pb-0" id="menu-principal">
+            <li>
+              <a
+                class="block py-2 font-titre text-xl tracking-wide decoration-2 underline-offset-4 hover:underline aria-[current=page]:underline"
+                href="index.html"
+                aria-current="page"
+                >Accueil</a
+              >
+            </li>
+            <li>
+              <a
+                class="block py-2 font-titre text-xl tracking-wide decoration-2 underline-offset-4 hover:underline aria-[current=page]:underline"
+                href="activites.html"
+                >Activités</a
+              >
+            </li>
+            <li>
+              <a
+                class="block py-2 font-titre text-xl tracking-wide decoration-2 underline-offset-4 hover:underline aria-[current=page]:underline"
+                href="activite.html#inscription"
+                >S'inscrire</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1" id="contenu">
+      <section
+        class="mx-auto max-w-4xl px-4 pt-16 pb-12 text-center md:pt-24"
+        aria-labelledby="titre-accueil"
+      >
+        <p class="inline-block rounded-full bg-accent-2 px-4 py-1 text-sm font-bold text-noir">
+          Atelier associatif · Réparation participative
+        </p>
+        <h1 class="mt-6 text-4xl md:text-5xl" id="titre-accueil">
+          Répare ton vélo,<br />on t'apprend le reste
+        </h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-encre-douce">
+          Outils, pièces d'occasion et bénévoles passionnés : venez entretenir et réparer votre vélo
+          vous-même, quel que soit votre niveau.
+        </p>
+        <div class="mt-10 flex flex-wrap justify-center gap-4">
+          <a class="btn btn-primaire" href="activite.html#inscription">Je m'inscris</a>
+          <a class="btn btn-secondaire" href="activites.html">Voir les activités</a>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="titre-atelier">
+        <div class="grid gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <h2 class="text-3xl" id="titre-atelier">L'atelier</h2>
+            <!-- [À COMPLÉTER] texte de présentation fourni par le client -->
+            <p class="mt-4">
+              Notre atelier est un lieu ouvert à toutes et tous : on y apprend à régler ses freins,
+              changer une chambre à air ou remettre en route un vieux vélo oublié au fond du garage.
+            </p>
+            <p class="mt-4">
+              Ici, pas de service de réparation clé en main : un bénévole vous accompagne et vous
+              montre les bons gestes. Vous repartez avec un vélo qui roule et de nouvelles
+              compétences.
+            </p>
+          </div>
+          <ul class="grid grid-cols-2 gap-4" aria-label="L'atelier en chiffres">
+            <li class="rounded-lg bg-surface p-6">
+              <span class="block font-titre text-4xl">300+</span> vélos réparés par an
+            </li>
+            <li class="rounded-lg bg-surface p-6">
+              <span class="block font-titre text-4xl">25</span> bénévoles
+            </li>
+            <li class="rounded-lg bg-surface p-6">
+              <span class="block font-titre text-4xl">2</span> ouvertures par semaine
+            </li>
+            <li class="rounded-lg bg-surface p-6">
+              <span class="block font-titre text-4xl">0 €</span> pour la première visite
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="titre-temps-forts">
+        <h2 class="text-3xl" id="titre-temps-forts">Temps forts</h2>
+        <!-- [À COMPLÉTER] dates réelles. Container query : la carte passe en ligne quand ELLE a la place. -->
+        <ul class="mt-6 grid gap-6 lg:grid-cols-3">
+          <li class="@container">
+            <article
+              class="flex h-full flex-col gap-4 rounded-lg bg-surface p-6 @sm:flex-row @sm:items-start"
+            >
+              <p
+                class="shrink-0 self-start rounded-md bg-noir px-4 py-2 text-center font-titre text-xl text-blanc"
+              >
+                <time datetime="2027-03-15">15 mars</time>
+              </p>
+              <div>
+                <h3 class="text-xl">Bourse aux vélos</h3>
+                <p class="mt-2 text-encre-douce">
+                  Achetez ou vendez un vélo d'occasion, vérifié par nos bénévoles.
+                </p>
+              </div>
+            </article>
+          </li>
+          <li class="@container">
+            <article
+              class="flex h-full flex-col gap-4 rounded-lg bg-surface p-6 @sm:flex-row @sm:items-start"
+            >
+              <p
+                class="shrink-0 self-start rounded-md bg-noir px-4 py-2 text-center font-titre text-xl text-blanc"
+              >
+                <time datetime="2027-04-05">5 avril</time>
+              </p>
+              <div>
+                <h3 class="text-xl">Atelier freinage</h3>
+                <p class="mt-2 text-encre-douce">
+                  Patins, disques, câbles : tout pour freiner sereinement.
+                </p>
+              </div>
+            </article>
+          </li>
+          <li class="@container">
+            <article
+              class="flex h-full flex-col gap-4 rounded-lg bg-surface p-6 @sm:flex-row @sm:items-start"
+            >
+              <p
+                class="shrink-0 self-start rounded-md bg-noir px-4 py-2 text-center font-titre text-xl text-blanc"
+              >
+                <time datetime="2027-05-20">20 mai</time>
+              </p>
+              <div>
+                <h3 class="text-xl">Balade découverte</h3>
+                <p class="mt-2 text-encre-douce">
+                  Une sortie tranquille pour (re)prendre confiance en ville.
+                </p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="titre-inscription">
+        <div class="rounded-lg bg-accent-2 px-6 py-12 text-center text-noir md:px-12">
+          <h2 class="text-3xl md:text-4xl" id="titre-inscription">Inscrivez-vous</h2>
+          <p class="mx-auto mt-4 max-w-xl text-lg">
+            Choisissez une activité, réservez votre place : on s'occupe du reste (et des outils).
+          </p>
+          <a class="btn mt-8 bg-noir text-blanc" href="activite.html#inscription"
+            >Je réserve ma place</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-24 border-t border-contour bg-noir text-blanc">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-3">
+        <div>
+          <a class="inline-block text-blanc" href="index.html">
+            <svg class="h-10 w-auto" viewBox="62 88 168 68" aria-hidden="true" focusable="false">
+              <g
+                fill="none"
+                stroke="currentColor"
+                stroke-width="8.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M70 114 L88 145.5 L106 114" />
+                <path d="M130.5 95.5 H144" />
+                <path d="M137 130 L148 116.2 A17.6 17.6 0 1 0 149.4 142.8" />
+                <path d="M166.5 96 V148" />
+                <circle cx="203.3" cy="130.4" r="17.7" />
+                <path d="M185 96 H202.5 V130" />
+              </g>
+            </svg>
+            <span class="sr-only">vélo, retour à l'accueil</span>
+          </a>
+          <p class="mt-4 text-sm">Atelier vélo associatif et participatif.</p>
+        </div>
+        <address class="text-sm not-italic">
+          <!-- [À COMPLÉTER] coordonnées réelles de l'atelier -->
+          <p class="font-titre text-xl">Nous trouver</p>
+          <p>12 rue de l'Exemple, 00000 Ville</p>
+          <p>Ouvert le mercredi et le samedi</p>
+          <p>
+            <a
+              class="text-lime underline underline-offset-4"
+              href="mailto:contact@atelier-velo.example"
+              >contact@atelier-velo.example</a
+            >
+          </p>
+        </address>
+        <nav aria-label="Liens légaux">
+          <ul class="space-y-2 text-sm">
+            <li>
+              <a class="text-lime underline underline-offset-4" href="mentions-legales.html"
+                >Mentions légales</a
+              >
+            </li>
+            <li>
+              <a
+                class="text-lime underline underline-offset-4"
+                href="mentions-legales.html#accessibilite"
+                >Accessibilité : partiellement conforme</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <p class="border-t border-contour px-4 py-4 text-center text-sm">
+        © 2026 vélo · Projet pédagogique
+      </p>
+    </footer>
+  </body>
+</html>
