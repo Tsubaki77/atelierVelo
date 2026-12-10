@@ -21,6 +21,7 @@
 | 10/12 | Photos des 4 activités | Claude Code | 4 photos fournies | Converties en WebP (≤ 96 Ko), cartes du carrousel en photo + voile dégradé, photo sur chaque fiche avec texte alternatif | à remplir | | (ce commit) |
 | 10/12 | Fiche : photo en fond + fondu flou à gauche | Claude Code | Demande client | CSS natif (position fixed, backdrop-filter, mask-image) ; bug : la photo masquait l'en-tête, corrigé (en-tête en z-index) | à remplir | | (ce commit) |
 | 10/12 | Barre de nav transparente sur toutes les pages | Claude Code | Demande client | Classe générique .entete-transparente + modificateur --video (texte blanc) ; boutons avec fond sur les fiches pour rester visibles sur la photo | à remplir | | (ce commit) |
+| 10/12 | Corrections après l'audit CSS (13 critères) | Claude Code | Audit | Focus redéfini par surface (.zone-sombre/.zone-claire), menu mobile sans JS, palette sans classes + tokens de rôle (.activite-*), points de rupture md/xl seuls, en-tête sticky, logo en symbole, titre fluide | à remplir | | (ce commit) |
 | 10/12 | Mentions légales + accessibilité | Claude Code | Énoncé | Contenus à compléter (`[À COMPLÉTER]`) | à remplir | | ad93d4d |
 
 ## 2. Trois moments clés

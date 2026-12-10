@@ -72,8 +72,12 @@ Titres : Bebas Neue. Texte : Roboto.
 
 ## Exceptions assumées
 
-- Barre de défilement de la page masquée (choix du client) : le défilement reste possible
-  (molette, clavier, tactile), mais on perd un repère visuel de longueur de page.
+- Barre de défilement de la page affinée (`scrollbar-width: thin`) plutôt que masquée : compromis
+  entre le souhait du client et le repère de position (audit, critère 8).
+- Pied de page et en-tête recopiés dans les 8 pages : site statique sans moteur de gabarits ni
+  bundler (consigne). Le style est factorisé (`.nav-lien`, `.zone-sombre`) et le logo est un symbole
+  unique (`assets/logo.svg`), donc une modification de style ne se fait qu'à un endroit.
+- `position: fixed` réservé à l'en-tête de l'accueil (posé sur la vidéo) ; ailleurs `sticky`.
 
 - Thème clair par défaut, à la demande du client : `prefers-color-scheme` n'est plus suivi au premier
   chargement (écart avec l'énoncé, à justifier à l'oral).
@@ -82,5 +86,6 @@ Titres : Bebas Neue. Texte : Roboto.
 
 - `!important` dans le bloc `prefers-reduced-motion` : doit primer sur toutes les transitions.
 - Le carrousel est en CSS natif (`@layer components`) : `calc()` sur les tokens, pas de valeur codée en dur.
-- Aucune valeur arbitraire Tailwind (`[...]`) n'est utilisée à ce jour, sauf le variant
-  `aria-[current=page]:` (sélecteur d'attribut, pas une valeur de style).
+- Aucune valeur arbitraire Tailwind (`[...]`) n'est utilisée.
+- `clamp(2.75rem, 1rem + 6vw, 6rem)` dans le token `--text-titre-page` : seule unité liée à la
+  fenêtre (`vw`), bornée par deux tailles en rem pour respecter le zoom du texte.
