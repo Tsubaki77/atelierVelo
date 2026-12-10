@@ -45,11 +45,12 @@ Binôme. 4 fichiers HTML statiques : `index.html` (accueil), `activites.html` (l
 - Focus visible (`:focus-visible` global, couleur `--color-focus`).
 - Formulaires : chaque champ a un `<label for>`, aides reliées par `aria-describedby`,
   validation **HTML** (`required`, `type`, `pattern`).
-- Respecter `prefers-reduced-motion` et `prefers-color-scheme`.
+- Respecter `prefers-reduced-motion` (la vidéo d'accueil ne démarre pas, bouton pause toujours présent).
+- Thème **clair par défaut** (choix du client), le choix de l'utilisateur est mémorisé.
 
 ## JavaScript
 
-- **60 lignes maximum au total** (`js/theme.js` + `js/main.js`). Uniquement : thème, menu mobile, carrousel.
+- **60 lignes maximum au total** (`js/theme.js` + `js/main.js`). Uniquement : thème, menu mobile, vidéo d'accueil, carrousel.
 - La modale de détail est **mise de côté** pour l'instant.
 
 ## Méthode de travail attendue de l'IA

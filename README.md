@@ -71,6 +71,11 @@ Titres : Bebas Neue. Texte : Roboto.
 
 ## Exceptions assumées
 
+- Thème clair par défaut, à la demande du client : `prefers-color-scheme` n'est plus suivi au premier
+  chargement (écart avec l'énoncé, à justifier à l'oral).
+- Vidéo de fond (accueil) : muette, en boucle, voile noir à 60 % pour le contraste, bouton pause
+  (WCAG 2.2.2), pas de lecture automatique si `prefers-reduced-motion`.
+
 - `!important` dans le bloc `prefers-reduced-motion` : doit primer sur toutes les transitions.
 - Le carrousel est en CSS natif (`@layer components`) : `calc()` sur les tokens, pas de valeur codée en dur.
 - Aucune valeur arbitraire Tailwind (`[...]`) n'est utilisée à ce jour, sauf le variant

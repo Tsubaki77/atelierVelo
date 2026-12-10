@@ -7,6 +7,21 @@ boutonMenu.addEventListener("click", () => {
   menu.classList.toggle("hidden", ouvert);
 });
 
+const reduit = matchMedia("(prefers-reduced-motion: reduce)");
+
+// Vidéo d'accueil : lecture auto, sauf si l'utilisateur réduit les animations.
+// Bouton pause obligatoire (WCAG 2.2.2 : contenu animé de plus de 5 s).
+const video = document.querySelector("[data-video-fond]");
+if (video) {
+  const boutonVideo = document.querySelector("[data-bouton-video]");
+  const lire = (oui) => {
+    oui ? video.play().catch(() => {}) : video.pause();
+    boutonVideo.setAttribute("aria-pressed", !oui);
+  };
+  lire(!reduit.matches);
+  boutonVideo.addEventListener("click", () => lire(video.paused));
+}
+
 // Carrousel incurvé : chaque carte reçoit --decalage = distance au centre,
 // exprimée en largeurs de carte (0 au centre). Le CSS en tire la rotation.
 const piste = document.querySelector("[data-carrousel]");
@@ -24,7 +39,6 @@ if (piste) {
   piste.scrollLeft = (piste.scrollWidth - piste.clientWidth) / 2; // départ au centre
   placer();
 
-  const reduit = matchMedia("(prefers-reduced-motion: reduce)");
   for (const bouton of document.querySelectorAll("[data-carrousel-sens]")) {
     bouton.addEventListener("click", () => {
       const pas = cartes[0].offsetWidth * Number(bouton.dataset.carrouselSens);

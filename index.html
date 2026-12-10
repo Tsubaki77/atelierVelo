@@ -105,24 +105,50 @@
     </header>
 
     <main class="flex-1" id="contenu">
-      <section
-        class="mx-auto max-w-4xl px-4 pt-16 pb-12 text-center md:pt-24"
-        aria-labelledby="titre-accueil"
-      >
-        <p class="inline-block rounded-full bg-accent-2 px-4 py-1 text-sm font-bold text-noir">
-          Atelier vélo communautaire
-        </p>
-        <h1 class="mt-6 text-4xl md:text-5xl" id="titre-accueil">
-          Inscris-toi,<br />le reste est gratuit
-        </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg text-encre-douce">
-          Location, trails, réparation, personnalisation : une fois membre, tous nos services sont
-          gratuits. Seul l'achat d'un vélo est payant.
-        </p>
-        <div class="mt-10 flex flex-wrap justify-center gap-4">
-          <a class="btn btn-primaire" href="activite.html#inscription">Je m'inscris</a>
-          <a class="btn btn-secondaire" href="activites.html">Voir les activités</a>
+      <section class="relative isolate overflow-hidden" aria-labelledby="titre-accueil">
+        <!-- Vidéo décorative : muette, sans contrôle natif. Lecture gérée par js/main.js (bouton pause). -->
+        <video
+          class="absolute inset-0 -z-20 size-full object-cover"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/video/accueil-poster.jpg"
+          aria-hidden="true"
+          data-video-fond
+        >
+          <source src="assets/video/accueil.mp4" type="video/mp4" />
+        </video>
+        <!-- Voile noir : garantit le contraste du texte blanc, même sur un ciel clair -->
+        <div class="absolute inset-0 -z-10 bg-noir/60"></div>
+
+        <div class="mx-auto max-w-4xl px-4 py-24 text-center text-blanc md:py-36">
+          <p class="inline-block rounded-full bg-accent-2 px-4 py-1 text-sm font-bold text-noir">
+            Atelier vélo communautaire
+          </p>
+          <h1 class="mt-6 text-4xl md:text-5xl" id="titre-accueil">
+            Inscris-toi,<br />le reste est gratuit
+          </h1>
+          <p class="mx-auto mt-6 max-w-2xl text-lg">
+            Location, trails, réparation, personnalisation : une fois membre, tous nos services sont
+            gratuits. Seul l'achat d'un vélo est payant.
+          </p>
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <a class="btn btn-primaire" href="activite.html#inscription">Je m'inscris</a>
+            <a class="btn border-2 border-blanc text-blanc" href="activites.html"
+              >Voir les activités</a
+            >
+          </div>
         </div>
+
+        <button
+          class="absolute right-4 bottom-4 flex cursor-pointer items-center gap-2 rounded-full border-2 border-blanc bg-noir px-4 py-2 text-sm font-bold text-blanc"
+          type="button"
+          aria-pressed="false"
+          data-bouton-video
+        >
+          <span aria-hidden="true">❚❚</span> Pause vidéo
+        </button>
       </section>
 
       <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="titre-atelier">
