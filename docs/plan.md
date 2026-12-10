@@ -31,7 +31,9 @@ Le pied de page (toutes les pages) contient les liens vers les mentions légales
 ## Reporté / à décider
 
 - **Modale** au clic sur une activité : mise de côté (trop longue pour l'instant).
-- **Contenu réel des activités** : à fournir ; les textes actuels sont provisoires (`[À COMPLÉTER]`).
+- Activités (fournies le 10/12) : location et achat de vélos, trails, réparation de vélo, ateliers personnalisation.
+  Concept communautaire : une fois inscrit, tous les services sont gratuits, sauf l'achat d'un vélo.
+- Restent provisoires (`[À COMPLÉTER]`) : dates des temps forts, horaires, coordonnées.
 - L'énoncé demande une liste « présentée en grille » : le carrousel la remplace. À confirmer avec
   l'enseignant, ou ajouter une grille « toutes les activités » sous le carrousel.
 - Une seule fiche détail pour l'instant (`activite.html`), commune à toutes les cartes.

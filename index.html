@@ -6,7 +6,7 @@
     <title>vélo · Atelier vélo participatif</title>
     <meta
       name="description"
-      content="Atelier vélo associatif : apprenez à réparer et entretenir votre vélo avec nos bénévoles."
+      content="Atelier vélo communautaire : location, trails, réparation et personnalisation, gratuits une fois inscrit."
     />
     <link
       rel="preload"
@@ -110,14 +110,14 @@
         aria-labelledby="titre-accueil"
       >
         <p class="inline-block rounded-full bg-accent-2 px-4 py-1 text-sm font-bold text-noir">
-          Atelier associatif · Réparation participative
+          Atelier vélo communautaire
         </p>
         <h1 class="mt-6 text-4xl md:text-5xl" id="titre-accueil">
-          Répare ton vélo,<br />on t'apprend le reste
+          Inscris-toi,<br />le reste est gratuit
         </h1>
         <p class="mx-auto mt-6 max-w-2xl text-lg text-encre-douce">
-          Outils, pièces d'occasion et bénévoles passionnés : venez entretenir et réparer votre vélo
-          vous-même, quel que soit votre niveau.
+          Location, trails, réparation, personnalisation : une fois membre, tous nos services sont
+          gratuits. Seul l'achat d'un vélo est payant.
         </p>
         <div class="mt-10 flex flex-wrap justify-center gap-4">
           <a class="btn btn-primaire" href="activite.html#inscription">Je m'inscris</a>
@@ -129,29 +129,32 @@
         <div class="grid gap-10 md:grid-cols-2 md:items-center">
           <div>
             <h2 class="text-3xl" id="titre-atelier">L'atelier</h2>
-            <!-- [À COMPLÉTER] texte de présentation fourni par le client -->
             <p class="mt-4">
-              Notre atelier est un lieu ouvert à toutes et tous : on y apprend à régler ses freins,
-              changer une chambre à air ou remettre en route un vieux vélo oublié au fond du garage.
+              Notre atelier est un lieu communautaire, ouvert à toutes et tous. On s'y retrouve pour
+              rouler, réparer, transformer son vélo et partager ce qu'on sait.
             </p>
             <p class="mt-4">
-              Ici, pas de service de réparation clé en main : un bénévole vous accompagne et vous
-              montre les bons gestes. Vous repartez avec un vélo qui roule et de nouvelles
-              compétences.
+              Le principe est simple : vous vous inscrivez une fois, et vous profitez gratuitement
+              de tous les services de l'atelier. Seul l'achat d'un vélo reste payant.
             </p>
           </div>
-          <ul class="grid grid-cols-2 gap-4" aria-label="L'atelier en chiffres">
+          <ul
+            class="grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2"
+            aria-label="Nos services"
+          >
             <li class="rounded-lg bg-surface p-6">
-              <span class="block font-titre text-4xl">300+</span> vélos réparés par an
+              <span class="block font-titre text-xl">Location et achat</span> location gratuite,
+              achat payant
             </li>
             <li class="rounded-lg bg-surface p-6">
-              <span class="block font-titre text-4xl">25</span> bénévoles
+              <span class="block font-titre text-xl">Trails</span> gratuits pour les membres
             </li>
             <li class="rounded-lg bg-surface p-6">
-              <span class="block font-titre text-4xl">2</span> ouvertures par semaine
+              <span class="block font-titre text-xl">Réparation</span> gratuite pour les membres
             </li>
             <li class="rounded-lg bg-surface p-6">
-              <span class="block font-titre text-4xl">0 €</span> pour la première visite
+              <span class="block font-titre text-xl">Personnalisation</span> gratuite pour les
+              membres
             </li>
           </ul>
         </div>
@@ -159,7 +162,7 @@
 
       <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="titre-temps-forts">
         <h2 class="text-3xl" id="titre-temps-forts">Temps forts</h2>
-        <!-- [À COMPLÉTER] dates réelles. Container query : la carte passe en ligne quand ELLE a la place. -->
+        <!-- [À COMPLÉTER] dates et événements réels. Container query : la carte passe en ligne quand ELLE a la place. -->
         <ul class="mt-6 grid gap-6 lg:grid-cols-3">
           <li class="@container">
             <article
@@ -171,9 +174,9 @@
                 <time datetime="2027-03-15">15 mars</time>
               </p>
               <div>
-                <h3 class="text-xl">Bourse aux vélos</h3>
+                <h3 class="text-xl">Trail de printemps</h3>
                 <p class="mt-2 text-encre-douce">
-                  Achetez ou vendez un vélo d'occasion, vérifié par nos bénévoles.
+                  Une sortie en groupe sur les chemins, ouverte à tous les niveaux.
                 </p>
               </div>
             </article>
@@ -188,9 +191,9 @@
                 <time datetime="2027-04-05">5 avril</time>
               </p>
               <div>
-                <h3 class="text-xl">Atelier freinage</h3>
+                <h3 class="text-xl">Atelier personnalisation</h3>
                 <p class="mt-2 text-encre-douce">
-                  Patins, disques, câbles : tout pour freiner sereinement.
+                  Peinture, guidon, accessoires : donnez un style unique à votre vélo.
                 </p>
               </div>
             </article>
@@ -205,9 +208,9 @@
                 <time datetime="2027-05-20">20 mai</time>
               </p>
               <div>
-                <h3 class="text-xl">Balade découverte</h3>
+                <h3 class="text-xl">Grande journée réparation</h3>
                 <p class="mt-2 text-encre-douce">
-                  Une sortie tranquille pour (re)prendre confiance en ville.
+                  Tous les bénévoles sont là pour remettre vos vélos en route.
                 </p>
               </div>
             </article>
@@ -219,10 +222,10 @@
         <div class="rounded-lg bg-accent-2 px-6 py-12 text-center text-noir md:px-12">
           <h2 class="text-3xl md:text-4xl" id="titre-inscription">Inscrivez-vous</h2>
           <p class="mx-auto mt-4 max-w-xl text-lg">
-            Choisissez une activité, réservez votre place : on s'occupe du reste (et des outils).
+            Une seule inscription, et tous les services de l'atelier deviennent gratuits pour vous.
           </p>
           <a class="btn mt-8 bg-noir text-blanc" href="activite.html#inscription"
-            >Je réserve ma place</a
+            >Je deviens membre</a
           >
         </div>
       </section>
@@ -250,7 +253,7 @@
             </svg>
             <span class="sr-only">vélo, retour à l'accueil</span>
           </a>
-          <p class="mt-4 text-sm">Atelier vélo associatif et participatif.</p>
+          <p class="mt-4 text-sm">Atelier vélo communautaire.</p>
         </div>
         <address class="text-sm not-italic">
           <!-- [À COMPLÉTER] coordonnées réelles de l'atelier -->

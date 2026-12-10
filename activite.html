@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Réparation participative · vélo</title>
+    <title>Réparation de vélo · vélo</title>
     <meta
       name="description"
-      content="Réparation participative : détail de l'activité et formulaire d'inscription."
+      content="Réparation de vélo : détail de l'activité et formulaire d'inscription."
     />
     <link
       rel="preload"
@@ -114,16 +114,16 @@
             <a class="underline underline-offset-4" href="activites.html">Activités</a>
             <span aria-hidden="true">/</span>
           </li>
-          <li aria-current="page">Réparation participative</li>
+          <li aria-current="page">Réparation de vélo</li>
         </ol>
       </nav>
 
-      <!-- [À COMPLÉTER] fiche provisoire : le contenu réel de chaque activité viendra plus tard -->
+      <!-- [À COMPLÉTER] horaires et détails pratiques réels -->
       <article class="mx-auto max-w-6xl px-4 pt-10" aria-labelledby="titre-activite">
         <p class="inline-block rounded-full bg-accent px-4 py-1 text-sm font-bold text-sur-accent">
-          Tous niveaux
+          Gratuit pour les membres
         </p>
-        <h1 class="mt-4 text-4xl md:text-5xl" id="titre-activite">Réparation participative</h1>
+        <h1 class="mt-4 text-4xl md:text-5xl" id="titre-activite">Réparation de vélo</h1>
 
         <div class="mt-8 grid gap-10 md:grid-cols-3">
           <div class="space-y-4 md:col-span-2">
@@ -139,8 +139,8 @@
             </ul>
             <h2 class="pt-4 text-2xl">À prévoir</h2>
             <p>
-              Votre vélo, des vêtements qui ne craignent pas la graisse. Les pièces d'occasion sont
-              à prix libre.
+              Votre vélo et des vêtements qui ne craignent pas la graisse. L'atelier fournit les
+              outils.
             </p>
           </div>
 
@@ -166,7 +166,7 @@
                 </div>
                 <div>
                   <dt class="text-sm text-encre-douce">Tarif</dt>
-                  <dd class="font-bold">Adhésion 10 € / an</dd>
+                  <dd class="font-bold">Gratuit une fois inscrit</dd>
                 </div>
               </dl>
               <a class="btn btn-primaire mt-6 w-full" href="#inscription">S'inscrire</a>
@@ -181,6 +181,10 @@
         aria-labelledby="titre-formulaire"
       >
         <h2 class="text-3xl md:text-4xl" id="titre-formulaire">Formulaire d'inscription</h2>
+        <p class="mt-2">
+          Inscrivez-vous une fois : tous les services de l'atelier deviennent gratuits (hors achat
+          de vélo).
+        </p>
         <p class="mt-2 text-sm text-encre-douce">
           Les champs marqués d'un astérisque (*) sont obligatoires.
         </p>
@@ -246,16 +250,15 @@
           <fieldset class="space-y-6">
             <legend class="mb-4 font-titre text-2xl">Votre activité</legend>
             <div>
-              <label class="mb-2 block font-bold" for="activite">Activité choisie *</label>
+              <label class="mb-2 block font-bold" for="activite"
+                >Activité qui vous intéresse *</label
+              >
               <select class="champ" id="activite" name="activite" required>
                 <option value="">Choisir une activité</option>
-                <option>Réparation participative</option>
-                <option>Entretien débutant</option>
-                <option>Balade découverte</option>
-                <option>Freins et transmission</option>
-                <option>Vélo-école adultes</option>
-                <option>Marquage antivol</option>
-                <option>Bourse aux vélos</option>
+                <option>Location et achat de vélos</option>
+                <option>Trails</option>
+                <option>Réparation de vélo</option>
+                <option>Ateliers personnalisation</option>
               </select>
             </div>
             <fieldset>
@@ -348,7 +351,7 @@
             </svg>
             <span class="sr-only">vélo, retour à l'accueil</span>
           </a>
-          <p class="mt-4 text-sm">Atelier vélo associatif et participatif.</p>
+          <p class="mt-4 text-sm">Atelier vélo communautaire.</p>
         </div>
         <address class="text-sm not-italic">
           <!-- [À COMPLÉTER] coordonnées réelles de l'atelier -->

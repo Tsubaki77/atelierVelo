@@ -13,6 +13,7 @@
 | 10/12 | En-tête, menu, thème, accueil | Claude Code | CLAUDE.md + structure voulue | Pages vérifiées à 360/768/1280, axe : 0 erreur | à remplir | | 2939d0b |
 | 10/12 | Carrousel incurvé | Claude Code | Capture BrandLyft | CSS natif + 25 lignes de JS ; contraste des numéros corrigé après audit axe | à remplir | | b5bbea5 |
 | 10/12 | Fiche détail + formulaire | Claude Code | Structure voulue | Validation HTML, labels, aides `aria-describedby` | à remplir | | 4d51966 |
+| 10/12 | Contenu réel des 4 activités et du concept | Claude Code | Message du client (activités + gratuité) | Carrousel, accueil et fiche mis à jour ; débordement à 360 px corrigé | à remplir | | (ce commit) |
 | 10/12 | Mentions légales + accessibilité | Claude Code | Énoncé | Contenus à compléter (`[À COMPLÉTER]`) | à remplir | | ad93d4d |
 
 ## 2. Trois moments clés
