@@ -206,16 +206,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     En-tête de l'accueil, posé sur la vidéo — CSS natif, sans JS.
+     En-tête transparent (toutes les pages) — CSS natif, sans JS.
      1. Une animation liée au défilement fait passer --defile de 0 à 1
         dans les 40 premiers pixels (animation-timeline: scroll()).
      2. Une requête de style (@container style()) lit --defile : à 0, le fond
-        est masqué et le texte blanc.
+        est masqué (et le texte passe en blanc sur la vidéo de l'accueil).
      3. Le changement déclenche des transitions classiques : vrai fondu dans
         le temps (--duree-entete), indépendant de la vitesse de défilement.
      Navigateurs sans support (Firefox) : l'en-tête reste simplement opaque.
      ------------------------------------------------------------------------ */
-  .entete-sur-video {
+  .entete-transparente {
     position: fixed;
     inset-block-start: 0;
     inset-inline: 0;
@@ -223,8 +223,13 @@
     color: var(--color-encre);
   }
 
+  /* Sous un en-tête fixe, le contenu des autres pages commence plus bas */
+  .sous-entete {
+    padding-block-start: calc(var(--spacing) * 18);
+  }
+
   /* Le fond est porté par un pseudo-élément pour pouvoir l'estomper */
-  .entete-sur-video::before {
+  .entete-transparente::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -234,22 +239,22 @@
     transition: opacity var(--duree-entete) var(--ease-entete);
   }
 
-  .entete-sur-video > * {
+  .entete-transparente > * {
     transition: color var(--duree-entete) var(--ease-entete);
   }
 
   @supports (animation-timeline: scroll()) {
-    .entete-sur-video {
+    .entete-transparente {
       animation: entete-defile linear both;
       animation-timeline: scroll(root);
       animation-range: 0 calc(var(--spacing) * 10);
     }
 
     @container style(--defile: 0) {
-      .entete-sur-video::before {
+      .entete-transparente::before {
         opacity: 0;
       }
-      .entete-sur-video > * {
+      .entete-transparente--video > * {
         color: var(--color-blanc);
       }
     }
