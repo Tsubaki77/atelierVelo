@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Atelier vélo — feuille source Tailwind CSS v4
+   Build : npm run build  →  dist/styles.css (minifié)
+   Règle du projet : les tokens ci-dessous sont la SEULE source des couleurs,
+   polices, tailles, rayons, ombres et durées.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   1. Polices auto-hébergées (pas d'appel à Google Fonts : RGPD + performance)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Bebas Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/bebas-neue-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-latin-700-normal.woff2") format("woff2");
+}
+
+/* --------------------------------------------------------------------------
+   2. Design tokens
+   `static` : toutes les variables sont émises, même si aucune classe ne les
+   utilise, pour pouvoir les redéfinir dans le thème sombre et les lire en CSS natif.
+   -------------------------------------------------------------------------- */
+@theme static {
+  /* Palette par défaut de Tailwind neutralisée : seules nos couleurs existent */
+  --color-*: initial;
+
+  /* Couleurs de la charte (brutes) */
+  --color-vert: #00ff00;
+  --color-lime: #ccff00;
+  --color-blanc: #ffffff;
+  --color-lilas: #b691d2;
+  --color-noir: #0a0a0a; /* noir du logo */
+
+  /* Couleurs sémantiques : ce sont elles que le HTML utilise.
+     Le thème sombre ne redéfinit QUE ces variables. */
+  --color-fond: var(--color-blanc);
+  --color-surface: #f4effa; /* lilas très clair, fond des cartes */
+  --color-encre: var(--color-noir); /* texte principal — 19.6:1 sur blanc */
+  --color-encre-douce: #474747; /* texte secondaire — 9.2:1 sur blanc */
+  --color-contour: #6b6b6b; /* bordures de champs — 5.3:1 sur blanc (seuil 3:1) */
+  --color-accent: var(--color-lime); /* FOND des boutons, jamais du texte sur blanc */
+  --color-sur-accent: var(--color-noir); /* texte posé sur l'accent — 18:1 */
+  --color-accent-2: var(--color-lilas); /* fond secondaire (bandeaux) */
+  --color-focus: var(--color-noir);
+
+  /* Typographie */
+  --font-*: initial;
+  --font-titre: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-texte: "Roboto", system-ui, sans-serif;
+
+  /* Échelle typographique (rem : suit le réglage de l'utilisateur) */
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.2;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 2.75rem;
+  --text-3xl--line-height: 1;
+  --text-4xl: 4rem;
+  --text-4xl--line-height: 0.95;
+  --text-5xl: 6rem;
+  --text-5xl--line-height: 0.9;
+
+  /* Espacements : échelle Tailwind conservée (p-4 = 4 × 0.25rem = 1rem) */
+  --spacing: 0.25rem;
+
+  /* Rayons */
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Ombres */
+  --shadow-*: initial;
+  --shadow-carte: 0 0.75rem 2rem rgb(10 10 10 / 0.18);
+
+  /* Durées et courbes */
+  --default-transition-duration: 200ms;
+  --ease-*: initial;
+  --ease-doux: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Carrousel (composant en CSS natif) */
+  --carrousel-carte: 15rem;
+  --carrousel-perspective: 60rem;
+  --carrousel-angle: 16deg;
+}
+
+/* --------------------------------------------------------------------------
+   3. Second thème : on redéfinit UNIQUEMENT les variables sémantiques.
+   Le HTML ne change pas (aucune classe dark:).
+   Le choix par défaut suit prefers-color-scheme (voir js/theme.js).
+   -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-fond: var(--color-noir);
+    --color-surface: #1c1a20;
+    --color-encre: var(--color-blanc); /* 19.6:1 sur noir */
+    --color-encre-douce: #c9c9c9; /* 12:1 sur noir */
+    --color-contour: #8f8f8f; /* 6.4:1 sur noir */
+    --color-accent: var(--color-vert); /* 15:1 avec le noir */
+    --color-sur-accent: var(--color-noir);
+    --color-accent-2: var(--color-lilas);
+    --color-focus: var(--color-lime);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-fond);
+    color: var(--color-encre);
+    font-family: var(--font-texte);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  /* Focus visible, conçu, sur tous les éléments interactifs */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important; /* exception assumée : doit primer sur tout */
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Composants
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Bouton : seuls @apply du projet, car répétés sur toutes les pages.
+     Usage : class="btn btn-primaire" ou class="btn btn-secondaire" */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition-transform hover:-translate-y-0.5;
+  }
+  .btn-primaire {
+    @apply bg-accent text-sur-accent;
+  }
+  .btn-secondaire {
+    @apply border-2 border-encre text-encre;
+  }
+
+  /* ------------------------------------------------------------------------
+     Carrousel incurvé — CSS natif (pas de Tailwind), piloté par js/main.js
+     Le JS écrit --decalage sur chaque carte : 0 au centre, -1/+1 pour les
+     voisines… Le CSS en déduit la rotation : les cartes du bord tournent vers
+     l'utilisateur, ce qui donne l'effet « cylindre » de la maquette.
+     ------------------------------------------------------------------------ */
+  .carrousel {
+    position: relative;
+  }
+
+  .carrousel__piste {
+    position: relative; /* référence pour offsetLeft des cartes */
+    display: flex;
+    gap: calc(var(--spacing) * 4);
+    margin: 0;
+    padding-block: calc(var(--spacing) * 10);
+    padding-inline: calc(50% - var(--carrousel-carte) / 2);
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    perspective: var(--carrousel-perspective);
+  }
+
+  .carrousel__carte {
+    --decalage: 0;
+    position: relative;
+    display: flex;
+    flex: 0 0 var(--carrousel-carte);
+    flex-direction: column;
+    justify-content: flex-end;
+    aspect-ratio: 3 / 4;
+    padding: calc(var(--spacing) * 5);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-lime);
+    color: var(--color-noir);
+    box-shadow: var(--shadow-carte);
+    scroll-snap-align: center;
+    transform: rotateY(calc(var(--decalage) * var(--carrousel-angle) * -1));
+    transform-origin: center;
+  }
+
+  .carrousel__carte--lilas {
+    background-color: var(--color-lilas);
+  }
+  .carrousel__carte--vert {
+    background-color: var(--color-vert);
+  }
+  .carrousel__carte--noir {
+    background-color: var(--color-noir);
+    color: var(--color-blanc);
+    outline: 1px solid var(--color-contour); /* reste visible sur fond noir */
+  }
+
+  .carrousel__numero {
+    position: absolute;
+    inset-block-start: calc(var(--spacing) * 4);
+    inset-inline-start: calc(var(--spacing) * 5);
+    font-family: var(--font-titre);
+    font-size: var(--text-5xl);
+    line-height: var(--text-5xl--line-height);
+    opacity: 0.25;
+  }
+
+  .carrousel__titre {
+    margin: 0;
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+  }
+
+  .carrousel__info {
+    margin-block: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    font-size: var(--text-sm);
+  }
+
+  /* Le lien couvre toute la carte (zone cliquable large) sans div cliquable */
+  .carrousel__lien {
+    font-weight: 700;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .carrousel__lien::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .carrousel__lien:focus-visible {
+    outline: none;
+  }
+  .carrousel__carte:focus-within {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  .carrousel__commandes {
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--spacing) * 3);
+  }
+
+  .carrousel__bouton {
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--spacing) * 12);
+    block-size: calc(var(--spacing) * 12);
+    border: 2px solid var(--color-encre);
+    border-radius: var(--radius-full);
+    background-color: var(--color-fond);
+    color: var(--color-encre);
+    font-size: var(--text-xl);
+    cursor: pointer;
+    transition: background-color var(--default-transition-duration) var(--ease-doux);
+  }
+  .carrousel__bouton:hover {
+    background-color: var(--color-accent);
+    color: var(--color-sur-accent);
+  }
+
+  @media (width >= 48rem) {
+    .carrousel {
+      --carrousel-carte: 17rem;
+    }
+  }
+}
