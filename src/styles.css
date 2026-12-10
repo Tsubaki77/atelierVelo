@@ -41,25 +41,38 @@
   /* Palette par défaut de Tailwind neutralisée : seules nos couleurs existent */
   --color-*: initial;
 
-  /* Couleurs de la charte (brutes) */
-  --color-vert: #00ff00;
-  --color-lime: #ccff00;
-  --color-blanc: #ffffff;
-  --color-lilas: #b691d2;
-  --color-noir: #0a0a0a; /* noir du logo */
+  /* Niveau 1 — palette de la charte. Préfixe --palette-* (et non --color-*) :
+     Tailwind ne génère AUCUNE classe pour elles, le HTML ne peut donc pas
+     écrire « bg-lime ». Seuls les tokens de rôle ci-dessous les lisent. */
+  --palette-vert: #00ff00;
+  --palette-lime: #ccff00;
+  --palette-blanc: #ffffff;
+  --palette-lilas: #b691d2;
+  --palette-noir: #0a0a0a; /* noir du logo */
 
-  /* Couleurs sémantiques : ce sont elles que le HTML utilise.
-     Le thème sombre ne redéfinit QUE ces variables. */
-  --color-fond: var(--color-blanc);
+  /* Niveau 2 — couleurs de rôle : les seules utilisables dans le HTML
+     (bg-fond, text-encre…). Le thème sombre redéfinit celles qui changent. */
+  --color-fond: var(--palette-blanc);
   --color-surface: #f4effa; /* lilas très clair, fond des cartes */
-  --color-encre: var(--color-noir); /* texte principal — 19.6:1 sur blanc */
+  --color-encre: var(--palette-noir); /* texte principal — 19.6:1 sur blanc */
   --color-encre-douce: #474747; /* texte secondaire — 9.2:1 sur blanc */
   --color-contour: #6b6b6b; /* bordures de champs — 5.3:1 sur blanc (seuil 3:1) */
-  --color-accent: var(--color-lime); /* FOND des boutons, jamais du texte sur blanc */
-  --color-sur-accent: var(--color-noir); /* texte posé sur l'accent — 18:1 */
-  --color-accent-2: var(--color-lilas); /* fond secondaire (bandeaux) */
-  --color-focus: var(--color-noir);
+  --color-accent: var(--palette-lime); /* FOND des boutons, jamais du texte sur blanc */
+  --color-sur-accent: var(--palette-noir); /* texte posé sur l'accent — 18:1 */
+  --color-accent-2: var(--palette-lilas); /* fond secondaire (bandeaux, pastilles) */
+  --color-sur-accent-2: var(--palette-noir); /* 7.5:1 sur lilas */
+  --color-focus: var(--palette-noir); /* redéfini par .zone-sombre / .zone-claire */
   --color-erreur: #b00020; /* 7.4:1 sur blanc */
+
+  /* Surfaces de couleur FIXE (identiques dans les deux thèmes) */
+  --color-sombre: var(--palette-noir); /* pied de page, pastilles de date, cartes */
+  --color-sur-sombre: var(--palette-blanc); /* 19.6:1 */
+  --color-lien-sombre: var(--palette-lime); /* liens sur fond sombre — 16.9:1 */
+  --color-clair: var(--palette-blanc);
+
+  /* Couleur de l'activité : valeur par défaut, redéfinie par .activite-<slug> */
+  --color-activite: var(--palette-lime);
+  --color-sur-activite: var(--palette-noir);
 
   /* Typographie */
   --font-*: initial;
@@ -84,6 +97,15 @@
   --text-4xl--line-height: 0.95;
   --text-5xl: 6rem;
   --text-5xl--line-height: 0.9;
+  /* Titre de page fluide : 2.75rem sur mobile → 6rem sur grand écran, sans palier brusque */
+  --text-titre-page: clamp(2.75rem, 1rem + 6vw, 6rem);
+  --text-titre-page--line-height: 0.9;
+
+  /* Points de rupture : seulement ceux du projet (md 768 px, xl 1280 px).
+     Les autres préfixes (sm:, lg:, 2xl:) n'existent plus. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-xl: 80rem;
 
   /* Espacements : échelle Tailwind conservée (p-4 = 4 × 0.25rem = 1rem) */
   --spacing: 0.25rem;
@@ -97,7 +119,7 @@
 
   /* Ombres */
   --shadow-*: initial;
-  --shadow-carte: 0 0.75rem 2rem rgb(10 10 10 / 0.18);
+  --shadow-carte: 0 0.75rem 2rem color-mix(in srgb, var(--palette-noir) 18%, transparent);
 
   /* Durées et courbes */
   --default-transition-duration: 200ms;
@@ -124,9 +146,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   3. Second thème : on redéfinit UNIQUEMENT les variables sémantiques.
+   3. Second thème : on redéfinit UNIQUEMENT les couleurs de rôle qui changent.
    Le HTML ne change pas (aucune classe dark:).
-   Le choix par défaut suit prefers-color-scheme (voir js/theme.js).
+   Thème clair par défaut (choix du client), choix mémorisé : voir js/theme.js.
    -------------------------------------------------------------------------- */
 @layer base {
   :root {
@@ -135,25 +157,22 @@
 
   [data-theme="dark"] {
     color-scheme: dark;
-    --color-fond: var(--color-noir);
+    --color-fond: var(--palette-noir);
     --color-surface: #1c1a20;
-    --color-encre: var(--color-blanc); /* 19.6:1 sur noir */
+    --color-encre: var(--palette-blanc); /* 19.6:1 sur noir */
     --color-encre-douce: #c9c9c9; /* 12:1 sur noir */
     --color-contour: #8f8f8f; /* 6.4:1 sur noir */
-    --color-accent: var(--color-vert); /* 15:1 avec le noir */
-    --color-sur-accent: var(--color-noir);
-    --color-accent-2: var(--color-lilas);
-    --color-focus: var(--color-lime);
+    --color-accent: var(--palette-vert); /* 15:1 avec le noir */
+    --color-focus: var(--palette-lime);
     --color-erreur: #ff8a80; /* 9.6:1 sur noir */
   }
 
   html {
     scroll-behavior: smooth;
-    scrollbar-width: none; /* barre de défilement masquée (choix du client), le défilement reste actif */
-  }
-
-  html::-webkit-scrollbar {
-    display: none; /* idem pour Safari */
+    /* Barre fine et discrète (souhait du client) mais conservée : elle indique
+       la position dans la page. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-contour) transparent;
   }
 
   body {
@@ -170,7 +189,8 @@
     letter-spacing: 0.02em;
   }
 
-  /* Focus visible, conçu, sur tous les éléments interactifs */
+  /* Focus visible, conçu, sur tous les éléments interactifs.
+     Sa couleur suit la surface : voir .zone-sombre et .zone-claire. */
   :focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 3px;
@@ -204,6 +224,65 @@
   .btn-secondaire {
     @apply border-2 border-encre text-encre;
   }
+  .btn-sombre {
+    @apply bg-sombre text-sur-sombre;
+  }
+  /* Couleur de l'activité de la page (voir .activite-<slug>) */
+  .btn-activite {
+    @apply bg-activite text-sur-activite;
+  }
+
+  /* Lien de la navigation principale (répété 3 fois par page) */
+  .nav-lien {
+    @apply block py-2 font-titre text-xl tracking-wide decoration-2 underline-offset-4;
+  }
+  .nav-lien:hover,
+  .nav-lien[aria-current="page"] {
+    text-decoration-line: underline;
+  }
+
+  /* Menu mobile — amélioration progressive : il n'est replié que si le JS
+     a démarré (classe .js posée par js/theme.js). Sans JS, il reste affiché. */
+  @variant max-md {
+    .js .menu-principal:not([data-ouvert]) {
+      display: none;
+    }
+  }
+  :root:not(.js) [data-bouton-menu] {
+    display: none; /* sans JS, le bouton ne servirait à rien */
+  }
+
+  /* ------------------------------------------------------------------------
+     Zones de couleur fixe — même principe que le thème sombre : on redéfinit
+     localement les tokens de rôle, pour que le texte, les bordures
+     (border-encre, border-current) et le CONTOUR DE FOCUS restent lisibles
+     sur le fond de la zone.
+     ------------------------------------------------------------------------ */
+  .zone-sombre {
+    --color-encre: var(--palette-blanc);
+    --color-focus: var(--palette-lime); /* 16.9:1 sur noir */
+    color: var(--color-encre);
+  }
+  .zone-claire {
+    --color-encre: var(--palette-noir);
+    --color-focus: var(--palette-noir); /* ≥ 7.5:1 sur lime, vert, lilas, blanc */
+    color: var(--color-encre);
+  }
+
+  /* Couleur propre à chaque activité (cartes, carrousel, fiche) */
+  .activite-location {
+    --color-activite: var(--palette-lime);
+  }
+  .activite-trails {
+    --color-activite: var(--palette-lilas);
+  }
+  .activite-reparation {
+    --color-activite: var(--palette-vert);
+  }
+  .activite-personnalisation {
+    --color-activite: var(--palette-noir);
+    --color-sur-activite: var(--palette-blanc);
+  }
 
   /* Champ de formulaire : répété sur chaque input/select/textarea */
   .champ {
@@ -220,17 +299,19 @@
         le temps (--duree-entete), indépendant de la vitesse de défilement.
      Navigateurs sans support (Firefox) : l'en-tête reste simplement opaque.
      ------------------------------------------------------------------------ */
+  /* sticky : l'en-tête reste dans le flux (le contenu commence dessous,
+     quelle que soit sa hauteur) et reste collé en haut au défilement. */
   .entete-transparente {
-    position: fixed;
+    position: sticky;
     inset-block-start: 0;
-    inset-inline: 0;
     z-index: 10;
     color: var(--color-encre);
   }
 
-  /* Sous un en-tête fixe, le contenu des autres pages commence plus bas */
-  .sous-entete {
-    padding-block-start: calc(var(--spacing) * 18);
+  /* Accueil seulement : l'en-tête sort du flux pour se poser sur la vidéo */
+  .entete-transparente--video {
+    position: fixed;
+    inset-inline: 0;
   }
 
   /* Le fond est porté par un pseudo-élément pour pouvoir l'estomper */
@@ -243,6 +324,8 @@
     transition: opacity var(--duree-entete) var(--ease-entete);
   }
 
+  /* > * : la requête de style ci-dessous lit --defile sur l'en-tête, donc
+     elle ne peut viser que ses descendants (ici son unique conteneur). */
   .entete-transparente > * {
     transition: color var(--duree-entete) var(--ease-entete);
   }
@@ -258,8 +341,11 @@
       .entete-transparente::before {
         opacity: 0;
       }
+      /* Sur la vidéo : mêmes couleurs que .zone-sombre (texte blanc, focus lime) */
       .entete-transparente--video > * {
-        color: var(--color-blanc);
+        --color-encre: var(--palette-blanc);
+        --color-focus: var(--palette-lime);
+        color: var(--color-encre);
       }
     }
   }
@@ -300,10 +386,8 @@
     z-index: -1;
     background-color: color-mix(in srgb, var(--color-fond) 85%, transparent);
     backdrop-filter: blur(var(--blur-fiche));
-  }
 
-  @media (width >= 48rem) {
-    .fiche__voile {
+    @variant md {
       mask-image: linear-gradient(to right, black 45%, transparent 75%);
     }
   }
@@ -316,6 +400,10 @@
      ------------------------------------------------------------------------ */
   .carrousel {
     position: relative;
+
+    @variant md {
+      --carrousel-carte: 17rem;
+    }
   }
 
   .carrousel__piste {
@@ -333,10 +421,9 @@
     perspective: var(--carrousel-perspective);
   }
 
+  /* Chaque carte porte aussi une classe .activite-<slug> : --color-activite */
   .carrousel__carte {
     --decalage: 0;
-    --carte-couleur: var(--color-lime);
-    --carte-sur-couleur: var(--color-noir);
     position: relative;
     isolation: isolate; /* la photo et le voile restent sous le texte */
     display: flex;
@@ -346,8 +433,8 @@
     aspect-ratio: 3 / 4;
     padding: calc(var(--spacing) * 5);
     border-radius: var(--radius-lg);
-    background-color: var(--color-noir);
-    color: var(--color-blanc);
+    background-color: var(--color-sombre);
+    color: var(--color-sur-sombre);
     box-shadow: var(--shadow-carte);
     scroll-snap-align: center;
     transform: rotateY(calc(var(--decalage) * var(--carrousel-angle) * -1));
@@ -359,7 +446,7 @@
 
   /* Carte active (au centre, posée par le JS) : bordure à la couleur de la carte */
   .carrousel__carte[data-active] {
-    border-color: var(--carte-couleur);
+    border-color: var(--color-activite);
   }
 
   /* Photo plein cadre, sous un voile noir dégradé qui garantit le contraste du texte */
@@ -380,21 +467,9 @@
     border-radius: inherit;
     background-image: linear-gradient(
       to top,
-      color-mix(in srgb, var(--color-noir) 90%, transparent) 35%,
+      color-mix(in srgb, var(--color-sombre) 90%, transparent) 35%,
       transparent 75%
     );
-  }
-
-  /* La couleur de la charte : pastille numérotée et bordure de la carte active */
-  .carrousel__carte--lilas {
-    --carte-couleur: var(--color-lilas);
-  }
-  .carrousel__carte--vert {
-    --carte-couleur: var(--color-vert);
-  }
-  .carrousel__carte--noir {
-    --carte-couleur: var(--color-noir);
-    --carte-sur-couleur: var(--color-blanc);
   }
 
   .carrousel__numero {
@@ -403,8 +478,8 @@
     inset-inline-start: calc(var(--spacing) * 4);
     padding-inline: calc(var(--spacing) * 3);
     border-radius: var(--radius-full);
-    background-color: var(--carte-couleur);
-    color: var(--carte-sur-couleur);
+    background-color: var(--color-activite);
+    color: var(--color-sur-activite);
     font-family: var(--font-titre);
     font-size: var(--text-xl);
     line-height: var(--text-xl--line-height);
@@ -434,10 +509,12 @@
     inset: 0;
     border-radius: inherit;
   }
+  /* Le focus du lien est reporté sur toute la carte (sa zone cliquable).
+     :has(:focus-visible) : seulement au clavier, pas au clic souris. */
   .carrousel__lien:focus-visible {
     outline: none;
   }
-  .carrousel__carte:focus-within {
+  .carrousel__carte:has(.carrousel__lien:focus-visible) {
     outline: 3px solid var(--color-focus);
     outline-offset: 4px;
   }
@@ -464,11 +541,5 @@
   .carrousel__bouton:hover {
     background-color: var(--color-accent);
     color: var(--color-sur-accent);
-  }
-
-  @media (width >= 48rem) {
-    .carrousel {
-      --carrousel-carte: 17rem;
-    }
   }
 }
