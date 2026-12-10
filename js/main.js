@@ -32,6 +32,7 @@ if (piste) {
     for (const carte of cartes) {
       const ecart = (carte.offsetLeft + carte.offsetWidth / 2 - centre) / carte.offsetWidth;
       carte.style.setProperty("--decalage", Math.max(-3, Math.min(3, ecart)).toFixed(2));
+      carte.toggleAttribute("data-active", Math.abs(ecart) < 0.5);
     }
   };
   piste.addEventListener("scroll", () => requestAnimationFrame(placer), { passive: true });

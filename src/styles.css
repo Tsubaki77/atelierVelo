@@ -110,7 +110,7 @@
   --carrousel-carte: 15rem;
   --carrousel-perspective: 60rem;
   --carrousel-angle: 16deg;
-  --carrousel-teinte: 35%; /* opacité de la couleur posée sur la photo */
+  --carrousel-bordure: 4px;
 }
 
 /* Variable animable (typée) : lue par l'en-tête de l'accueil, voir @layer components */
@@ -305,10 +305,17 @@
     scroll-snap-align: center;
     transform: rotateY(calc(var(--decalage) * var(--carrousel-angle) * -1));
     transform-origin: center;
+    border: var(--carrousel-bordure) solid transparent;
+    background-clip: padding-box; /* le fond noir ne déborde pas sous la bordure */
+    transition: border-color var(--default-transition-duration) var(--ease-doux);
   }
 
-  /* Photo plein cadre, teintée de la couleur de la carte (faible opacité),
-     puis voile noir dégradé en bas pour garantir le contraste du texte */
+  /* Carte active (au centre, posée par le JS) : bordure à la couleur de la carte */
+  .carrousel__carte[data-active] {
+    border-color: var(--carte-couleur);
+  }
+
+  /* Photo plein cadre, sous un voile noir dégradé qui garantit le contraste du texte */
   .carrousel__image {
     position: absolute;
     inset: 0;
@@ -324,19 +331,14 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background-image:
-      linear-gradient(
-        to top,
-        color-mix(in srgb, var(--color-noir) 90%, transparent) 35%,
-        transparent 75%
-      ),
-      linear-gradient(
-        color-mix(in srgb, var(--carte-couleur) var(--carrousel-teinte), transparent),
-        color-mix(in srgb, var(--carte-couleur) var(--carrousel-teinte), transparent)
-      );
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-noir) 90%, transparent) 35%,
+      transparent 75%
+    );
   }
 
-  /* La couleur de la charte passe sur la pastille numérotée */
+  /* La couleur de la charte : pastille numérotée et bordure de la carte active */
   .carrousel__carte--lilas {
     --carte-couleur: var(--color-lilas);
   }
