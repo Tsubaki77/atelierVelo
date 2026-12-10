@@ -149,6 +149,11 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-width: none; /* barre de défilement masquée (choix du client), le défilement reste actif */
+  }
+
+  html::-webkit-scrollbar {
+    display: none; /* idem pour Safari */
   }
 
   body {
@@ -234,7 +239,6 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-block-end: 1px solid var(--color-contour);
     background-color: var(--color-fond);
     transition: opacity var(--duree-entete) var(--ease-entete);
   }

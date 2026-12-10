@@ -72,6 +72,9 @@ Titres : Bebas Neue. Texte : Roboto.
 
 ## Exceptions assumées
 
+- Barre de défilement de la page masquée (choix du client) : le défilement reste possible
+  (molette, clavier, tactile), mais on perd un repère visuel de longueur de page.
+
 - Thème clair par défaut, à la demande du client : `prefers-color-scheme` n'est plus suivi au premier
   chargement (écart avec l'énoncé, à justifier à l'oral).
 - Vidéo de fond (accueil) : muette, en boucle, voile noir à 60 % pour le contraste, bouton pause
