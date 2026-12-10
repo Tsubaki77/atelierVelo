@@ -1,0 +1,35 @@
+# Journal IA
+
+> Format imposé par l'énoncé. 20 entrées minimum **par personne**. Les colonnes Verdict et
+> Justification sont à remplir par l'apprenti après relecture : c'est lui qui décide.
+
+## 1. Tableau des interactions
+
+| Date  | Objectif | Outil et mode | Contexte fourni | Résultat | Verdict | Justification | Commit |
+| ----- | -------- | ------------- | --------------- | -------- | ------- | ------------- | ------ |
+| 10/12 | Vectoriser le logo « vélo » en SVG | Claude (projet) | Image PNG du logo | SVG en `stroke="currentColor"`, inséré inline | à remplir | | 2939d0b |
+| 10/12 | Outillage Tailwind v4 CLI + Prettier | Claude Code | Énoncé PDF, consigne « pas de Vite » | `package.json`, `.prettierrc.json`, polices auto-hébergées | à remplir | | 3d89c06 |
+| 10/12 | Tokens et thème sombre | Claude Code | Palette, polices, énoncé | `@theme static`, palette neutralisée, `[data-theme="dark"]` | à remplir | | 83c6c73 |
+| 10/12 | En-tête, menu, thème, accueil | Claude Code | CLAUDE.md + structure voulue | Pages vérifiées à 360/768/1280, axe : 0 erreur | à remplir | | 2939d0b |
+| 10/12 | Carrousel incurvé | Claude Code | Capture BrandLyft | CSS natif + 25 lignes de JS ; contraste des numéros corrigé après audit axe | à remplir | | b5bbea5 |
+| 10/12 | Fiche détail + formulaire | Claude Code | Structure voulue | Validation HTML, labels, aides `aria-describedby` | à remplir | | 4d51966 |
+| 10/12 | Mentions légales + accessibilité | Claude Code | Énoncé | Contenus à compléter (`[À COMPLÉTER]`) | à remplir | | ad93d4d |
+
+## 2. Trois moments clés
+
+### Une réussite nette
+
+_À rédiger._
+
+### Une erreur de l'IA
+
+_Piste : lors du premier jet, les grands numéros décoratifs du carrousel étaient en opacité 25 % ;
+l'audit axe les a signalés en contraste insuffisant. Corrigé en les passant à pleine opacité._
+
+### Une décision prise contre l'avis de l'IA
+
+_À rédiger._
+
+## 3. Bilan chiffré
+
+_À rédiger en fin de projet._
