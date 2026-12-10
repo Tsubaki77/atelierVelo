@@ -287,7 +287,10 @@
 
   .carrousel__carte {
     --decalage: 0;
+    --carte-couleur: var(--color-lime);
+    --carte-sur-couleur: var(--color-noir);
     position: relative;
+    isolation: isolate; /* la photo et le voile restent sous le texte */
     display: flex;
     flex: 0 0 var(--carrousel-carte);
     flex-direction: column;
@@ -295,33 +298,60 @@
     aspect-ratio: 3 / 4;
     padding: calc(var(--spacing) * 5);
     border-radius: var(--radius-lg);
-    background-color: var(--color-lime);
-    color: var(--color-noir);
+    background-color: var(--color-noir);
+    color: var(--color-blanc);
     box-shadow: var(--shadow-carte);
     scroll-snap-align: center;
     transform: rotateY(calc(var(--decalage) * var(--carrousel-angle) * -1));
     transform-origin: center;
   }
 
+  /* Photo plein cadre, sous un voile noir dégradé qui garantit le contraste du texte */
+  .carrousel__image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+  .carrousel__carte::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-noir) 90%, transparent) 35%,
+      transparent 75%
+    );
+  }
+
+  /* La couleur de la charte passe sur la pastille numérotée */
   .carrousel__carte--lilas {
-    background-color: var(--color-lilas);
+    --carte-couleur: var(--color-lilas);
   }
   .carrousel__carte--vert {
-    background-color: var(--color-vert);
+    --carte-couleur: var(--color-vert);
   }
   .carrousel__carte--noir {
-    background-color: var(--color-noir);
-    color: var(--color-blanc);
-    outline: 1px solid var(--color-contour); /* reste visible sur fond noir */
+    --carte-couleur: var(--color-noir);
+    --carte-sur-couleur: var(--color-blanc);
   }
 
   .carrousel__numero {
     position: absolute;
     inset-block-start: calc(var(--spacing) * 4);
-    inset-inline-start: calc(var(--spacing) * 5);
+    inset-inline-start: calc(var(--spacing) * 4);
+    padding-inline: calc(var(--spacing) * 3);
+    border-radius: var(--radius-full);
+    background-color: var(--carte-couleur);
+    color: var(--carte-sur-couleur);
     font-family: var(--font-titre);
-    font-size: var(--text-5xl);
-    line-height: var(--text-5xl--line-height);
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
   }
 
   .carrousel__titre {
