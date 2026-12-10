@@ -30,7 +30,8 @@ les polices ne se chargent pas en ouvrant le fichier directement (`file://`).
 ```
 index.html              Accueil
 activites.html          Liste des activités (carrousel)
-activite.html           Détail d'une activité + formulaire d'inscription
+activite.html           Détail d'une activité (bouton vers l'inscription)
+inscription.html        Formulaire d'inscription
 mentions-legales.html   Mentions légales + déclaration d'accessibilité
 src/styles.css          Tokens (@theme), thème sombre, composants (@layer components)
 js/theme.js             Bascule de thème (chargé dans <head>)

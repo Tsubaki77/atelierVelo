@@ -1,4 +1,4 @@
-# Plan du site (validé le 10/12/2026)
+# Plan du site (validé le 10/12/2026, inscription séparée le même jour)
 
 ## Arborescence
 
@@ -6,7 +6,8 @@
 | ----------------------- | ------------- | ------------------------------------------------------------------------- |
 | `index.html`            | Accueil       | Présentation de l'atelier, chiffres clés, temps forts, appel « Inscrivez-vous » |
 | `activites.html`        | Liste         | Carrousel incurvé des activités (inspiration : maquette BrandLyft)        |
-| `activite.html`         | Détail + Formulaire | Fiche simple de l'activité, puis formulaire d'inscription en dessous |
+| `activite.html`         | Détail        | Fiche simple de l'activité, bouton « S'inscrire » vers le formulaire |
+| `inscription.html`      | Formulaire    | Formulaire d'inscription (page à part, validé en HTML)            |
 | `mentions-legales.html` | Mentions légales | Éditeur, hébergeur, données personnelles, déclaration d'accessibilité  |
 
 Le pied de page (toutes les pages) contient les liens vers les mentions légales et l'accessibilité.
