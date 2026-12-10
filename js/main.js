@@ -22,9 +22,9 @@ if (video) {
   boutonVideo.addEventListener("click", () => lire(video.paused));
 }
 
-// Lien « Retour » : revient à la page précédente du site, sinon suit son href (accueil).
+// Lien « Retour » : revient à la page précédente (historique), sinon suit son href (accueil).
 document.querySelector("[data-retour]")?.addEventListener("click", (e) => {
-  if (document.referrer.startsWith(location.origin)) (e.preventDefault(), history.back());
+  if (history.length > 1) (e.preventDefault(), history.back());
 });
 
 // Carrousel incurvé : chaque carte reçoit --decalage = distance au centre,
