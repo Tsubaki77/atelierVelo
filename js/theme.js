@@ -1,11 +1,10 @@
 // Thème : chargé dans <head> (sans defer) pour poser data-theme avant l'affichage.
 // Choix mémorisé, sinon thème clair par défaut (demande du client).
 const racine = document.documentElement;
-let themeMemo = null;
+racine.dataset.theme = "light";
 try {
-  themeMemo = localStorage.getItem("theme"); // peut échouer (navigation privée, iframe)
+  racine.dataset.theme = localStorage.getItem("theme") ?? "light"; // peut échouer (iframe, privé)
 } catch {}
-racine.dataset.theme = themeMemo ?? "light";
 
 document.addEventListener("DOMContentLoaded", () => {
   const bouton = document.querySelector("[data-bascule-theme]");

@@ -22,6 +22,11 @@ if (video) {
   boutonVideo.addEventListener("click", () => lire(video.paused));
 }
 
+// Lien « Retour » : revient à la page précédente du site, sinon suit son href (accueil).
+document.querySelector("[data-retour]")?.addEventListener("click", (e) => {
+  if (document.referrer.startsWith(location.origin)) (e.preventDefault(), history.back());
+});
+
 // Carrousel incurvé : chaque carte reçoit --decalage = distance au centre,
 // exprimée en largeurs de carte (0 au centre). Le CSS en tire la rotation.
 const piste = document.querySelector("[data-carrousel]");
