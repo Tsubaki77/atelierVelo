@@ -5,8 +5,9 @@
 ## Projet
 
 Site vitrine d'un **atelier vélo associatif** (client fictif), projet de fin de session « CSS & IA ».
-Binôme. 5 fichiers HTML statiques : `index.html` (accueil), `activites.html` (liste en carrousel),
-`activite.html` (détail, avec un bouton vers l'inscription), `inscription.html` (formulaire),
+Binôme. Pages HTML statiques : `index.html` (accueil), `activites.html` (liste en carrousel),
+4 fiches `activite-<slug>.html` (location, trails, reparation, personnalisation : même gabarit,
+bouton vers l'inscription), `inscription.html` (formulaire),
 `mentions-legales.html` (+ déclaration d'accessibilité).
 
 ## Technologies autorisées

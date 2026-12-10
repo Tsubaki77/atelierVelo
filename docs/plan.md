@@ -6,7 +6,7 @@
 | ----------------------- | ------------- | ------------------------------------------------------------------------- |
 | `index.html`            | Accueil       | Présentation de l'atelier, chiffres clés, temps forts, appel « Inscrivez-vous » |
 | `activites.html`        | Liste         | Carrousel incurvé des activités (inspiration : maquette BrandLyft)        |
-| `activite.html`         | Détail        | Fiche simple de l'activité, bouton « S'inscrire » vers le formulaire |
+| `activite-<slug>.html`  | Détail (×4)   | Une fiche par activité, même gabarit, bouton « S'inscrire »       |
 | `inscription.html`      | Formulaire    | Formulaire d'inscription (page à part, validé en HTML)            |
 | `mentions-legales.html` | Mentions légales | Éditeur, hébergeur, données personnelles, déclaration d'accessibilité  |
 
@@ -37,5 +37,5 @@ Le pied de page (toutes les pages) contient les liens vers les mentions légales
 - Restent provisoires (`[À COMPLÉTER]`) : dates des temps forts, horaires, coordonnées.
 - L'énoncé demande une liste « présentée en grille » : le carrousel la remplace. À confirmer avec
   l'enseignant, ou ajouter une grille « toutes les activités » sous le carrousel.
-- Une seule fiche détail pour l'instant (`activite.html`), commune à toutes les cartes.
+- Les 4 fiches partagent le même gabarit : horaires et détails pratiques à confirmer (`[À COMPLÉTER]`).
 - Déploiement (GitHub Pages) et composant imposé tiré au sort : à faire.

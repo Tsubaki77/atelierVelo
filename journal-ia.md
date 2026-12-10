@@ -17,6 +17,7 @@
 | 10/12 | Vidéo en fond de l'accueil + thème clair par défaut | Claude Code | Vidéo fournie (compressée 4,9 → 1,9 Mo, sans son) | Voile pour le contraste, bouton pause, respect de reduced-motion | à remplir | | (ce commit) |
 | 10/12 | Barre de nav transparente sur la vidéo, opaque au scroll | Claude Code | Demande client | CSS natif `animation-timeline: scroll()`, 0 ligne de JS ; repli opaque sans support (Firefox) | à remplir | | (ce commit) |
 | 10/12 | Séparer l'inscription du détail | Claude Code | Demande client | Nouvelle page inscription.html, bouton depuis le détail, liens mis à jour | à remplir | | (ce commit) |
+| 10/12 | Une fiche par activité | Claude Code | Demande client + liste des 4 activités | 4 pages au même gabarit, liens depuis le carrousel et l'accueil ; titre trop large à 360 px corrigé | à remplir | | (ce commit) |
 | 10/12 | Mentions légales + accessibilité | Claude Code | Énoncé | Contenus à compléter (`[À COMPLÉTER]`) | à remplir | | ad93d4d |
 
 ## 2. Trois moments clés
