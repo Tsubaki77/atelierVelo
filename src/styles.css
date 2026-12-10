@@ -193,6 +193,35 @@
   }
 
   /* ------------------------------------------------------------------------
+     En-tête de l'accueil, posé sur la vidéo — CSS natif, sans JS.
+     Transparent tout en haut, il prend son fond normal dès qu'on fait défiler :
+     l'animation est liée au défilement de la page (animation-timeline: scroll()).
+     Navigateurs sans support (Firefox) : l'en-tête reste simplement opaque.
+     ------------------------------------------------------------------------ */
+  .entete-sur-video {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 10;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .entete-sur-video {
+      animation: entete-apparait linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 calc(var(--spacing) * 24);
+    }
+  }
+
+  @keyframes entete-apparait {
+    from {
+      border-color: transparent;
+      background-color: transparent;
+      color: var(--color-blanc);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Carrousel incurvé — CSS natif (pas de Tailwind), piloté par js/main.js
      Le JS écrit --decalage sur chaque carte : 0 au centre, -1/+1 pour les
      voisines… Le CSS en déduit la rotation : les cartes du bord tournent vers
