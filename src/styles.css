@@ -1,0 +1,545 @@
+/* ==========================================================================
+   Atelier vélo — feuille source Tailwind CSS v4
+   Build : npm run build  →  dist/styles.css (minifié)
+   Règle du projet : les tokens ci-dessous sont la SEULE source des couleurs,
+   polices, tailles, rayons, ombres et durées.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   1. Polices auto-hébergées (pas d'appel à Google Fonts : RGPD + performance)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Bebas Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/bebas-neue-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/roboto-latin-700-normal.woff2") format("woff2");
+}
+
+/* --------------------------------------------------------------------------
+   2. Design tokens
+   `static` : toutes les variables sont émises, même si aucune classe ne les
+   utilise, pour pouvoir les redéfinir dans le thème sombre et les lire en CSS natif.
+   -------------------------------------------------------------------------- */
+@theme static {
+  /* Palette par défaut de Tailwind neutralisée : seules nos couleurs existent */
+  --color-*: initial;
+
+  /* Niveau 1 — palette de la charte. Préfixe --palette-* (et non --color-*) :
+     Tailwind ne génère AUCUNE classe pour elles, le HTML ne peut donc pas
+     écrire « bg-lime ». Seuls les tokens de rôle ci-dessous les lisent. */
+  --palette-vert: #00ff00;
+  --palette-lime: #ccff00;
+  --palette-blanc: #ffffff;
+  --palette-lilas: #b691d2;
+  --palette-noir: #0a0a0a; /* noir du logo */
+
+  /* Niveau 2 — couleurs de rôle : les seules utilisables dans le HTML
+     (bg-fond, text-encre…). Le thème sombre redéfinit celles qui changent. */
+  --color-fond: var(--palette-blanc);
+  --color-surface: #f4effa; /* lilas très clair, fond des cartes */
+  --color-encre: var(--palette-noir); /* texte principal — 19.6:1 sur blanc */
+  --color-encre-douce: #474747; /* texte secondaire — 9.2:1 sur blanc */
+  --color-contour: #6b6b6b; /* bordures de champs — 5.3:1 sur blanc (seuil 3:1) */
+  --color-accent: var(--palette-lime); /* FOND des boutons, jamais du texte sur blanc */
+  --color-sur-accent: var(--palette-noir); /* texte posé sur l'accent — 18:1 */
+  --color-accent-2: var(--palette-lilas); /* fond secondaire (bandeaux, pastilles) */
+  --color-sur-accent-2: var(--palette-noir); /* 7.5:1 sur lilas */
+  --color-focus: var(--palette-noir); /* redéfini par .zone-sombre / .zone-claire */
+  --color-erreur: #b00020; /* 7.4:1 sur blanc */
+
+  /* Surfaces de couleur FIXE (identiques dans les deux thèmes) */
+  --color-sombre: var(--palette-noir); /* pied de page, pastilles de date, cartes */
+  --color-sur-sombre: var(--palette-blanc); /* 19.6:1 */
+  --color-lien-sombre: var(--palette-lime); /* liens sur fond sombre — 16.9:1 */
+  --color-clair: var(--palette-blanc);
+
+  /* Couleur de l'activité : valeur par défaut, redéfinie par .activite-<slug> */
+  --color-activite: var(--palette-lime);
+  --color-sur-activite: var(--palette-noir);
+
+  /* Typographie */
+  --font-*: initial;
+  --font-titre: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-texte: "Roboto", system-ui, sans-serif;
+
+  /* Échelle typographique (rem : suit le réglage de l'utilisateur) */
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.2;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 2.75rem;
+  --text-3xl--line-height: 1;
+  --text-4xl: 4rem;
+  --text-4xl--line-height: 0.95;
+  --text-5xl: 6rem;
+  --text-5xl--line-height: 0.9;
+  /* Titre de page fluide : 2.75rem sur mobile → 6rem sur grand écran, sans palier brusque */
+  --text-titre-page: clamp(2.75rem, 1rem + 6vw, 6rem);
+  --text-titre-page--line-height: 0.9;
+
+  /* Points de rupture : seulement ceux du projet (md 768 px, xl 1280 px).
+     Les autres préfixes (sm:, lg:, 2xl:) n'existent plus. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-xl: 80rem;
+
+  /* Espacements : échelle Tailwind conservée (p-4 = 4 × 0.25rem = 1rem) */
+  --spacing: 0.25rem;
+
+  /* Rayons */
+  --radius-*: initial;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Ombres */
+  --shadow-*: initial;
+  --shadow-carte: 0 0.75rem 2rem color-mix(in srgb, var(--palette-noir) 18%, transparent);
+
+  /* Durées et courbes */
+  --default-transition-duration: 200ms;
+  --ease-*: initial;
+  --ease-doux: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-entete: ease; /* apparition de la barre de navigation */
+  --duree-entete: 400ms;
+
+  /* Carrousel (composant en CSS natif) */
+  --carrousel-carte: 15rem;
+  --carrousel-perspective: 60rem;
+  --carrousel-angle: 16deg;
+  --carrousel-bordure: 4px;
+
+  /* Fiche activité */
+  --blur-fiche: 1rem;
+}
+
+/* Variable animable (typée) : lue par l'en-tête de l'accueil, voir @layer components */
+@property --defile {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. Second thème : on redéfinit UNIQUEMENT les couleurs de rôle qui changent.
+   Le HTML ne change pas (aucune classe dark:).
+   Thème clair par défaut (choix du client), choix mémorisé : voir js/theme.js.
+   -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-fond: var(--palette-noir);
+    --color-surface: #1c1a20;
+    --color-encre: var(--palette-blanc); /* 19.6:1 sur noir */
+    --color-encre-douce: #c9c9c9; /* 12:1 sur noir */
+    --color-contour: #8f8f8f; /* 6.4:1 sur noir */
+    --color-accent: var(--palette-vert); /* 15:1 avec le noir */
+    --color-focus: var(--palette-lime);
+    --color-erreur: #ff8a80; /* 9.6:1 sur noir */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Barre fine et discrète (souhait du client) mais conservée : elle indique
+       la position dans la page. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-contour) transparent;
+  }
+
+  body {
+    background-color: var(--color-fond);
+    color: var(--color-encre);
+    font-family: var(--font-texte);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  /* Focus visible, conçu, sur tous les éléments interactifs.
+     Sa couleur suit la surface : voir .zone-sombre et .zone-claire. */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important; /* exception assumée : doit primer sur tout */
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Composants
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Bouton : seuls @apply du projet, car répétés sur toutes les pages.
+     Usage : class="btn btn-primaire" ou class="btn btn-secondaire" */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition-transform hover:-translate-y-0.5;
+  }
+  .btn-primaire {
+    @apply bg-accent text-sur-accent;
+  }
+  .btn-secondaire {
+    @apply border-2 border-encre text-encre;
+  }
+  .btn-sombre {
+    @apply bg-sombre text-sur-sombre;
+  }
+  /* Couleur de l'activité de la page (voir .activite-<slug>) */
+  .btn-activite {
+    @apply bg-activite text-sur-activite;
+  }
+
+  /* Lien de la navigation principale (répété 3 fois par page) */
+  .nav-lien {
+    @apply block py-2 font-titre text-xl tracking-wide decoration-2 underline-offset-4;
+  }
+  .nav-lien:hover,
+  .nav-lien[aria-current="page"] {
+    text-decoration-line: underline;
+  }
+
+  /* Menu mobile — amélioration progressive : il n'est replié que si le JS
+     a démarré (classe .js posée par js/theme.js). Sans JS, il reste affiché. */
+  @variant max-md {
+    .js .menu-principal:not([data-ouvert]) {
+      display: none;
+    }
+  }
+  :root:not(.js) [data-bouton-menu] {
+    display: none; /* sans JS, le bouton ne servirait à rien */
+  }
+
+  /* ------------------------------------------------------------------------
+     Zones de couleur fixe — même principe que le thème sombre : on redéfinit
+     localement les tokens de rôle, pour que le texte, les bordures
+     (border-encre, border-current) et le CONTOUR DE FOCUS restent lisibles
+     sur le fond de la zone.
+     ------------------------------------------------------------------------ */
+  .zone-sombre {
+    --color-encre: var(--palette-blanc);
+    --color-focus: var(--palette-lime); /* 16.9:1 sur noir */
+    color: var(--color-encre);
+  }
+  .zone-claire {
+    --color-encre: var(--palette-noir);
+    --color-focus: var(--palette-noir); /* ≥ 7.5:1 sur lime, vert, lilas, blanc */
+    color: var(--color-encre);
+  }
+
+  /* Couleur propre à chaque activité (cartes, carrousel, fiche) */
+  .activite-location {
+    --color-activite: var(--palette-lime);
+  }
+  .activite-trails {
+    --color-activite: var(--palette-lilas);
+  }
+  .activite-reparation {
+    --color-activite: var(--palette-vert);
+  }
+  .activite-personnalisation {
+    --color-activite: var(--palette-noir);
+    --color-sur-activite: var(--palette-blanc);
+  }
+
+  /* Champ de formulaire : répété sur chaque input/select/textarea */
+  .champ {
+    @apply w-full rounded-sm border-2 border-contour bg-fond px-4 py-3 text-encre user-invalid:border-erreur;
+  }
+
+  /* ------------------------------------------------------------------------
+     En-tête transparent (toutes les pages) — CSS natif, sans JS.
+     1. Une animation liée au défilement fait passer --defile de 0 à 1
+        dans les 40 premiers pixels (animation-timeline: scroll()).
+     2. Une requête de style (@container style()) lit --defile : à 0, le fond
+        est masqué (et le texte passe en blanc sur la vidéo de l'accueil).
+     3. Le changement déclenche des transitions classiques : vrai fondu dans
+        le temps (--duree-entete), indépendant de la vitesse de défilement.
+     Navigateurs sans support (Firefox) : l'en-tête reste simplement opaque.
+     ------------------------------------------------------------------------ */
+  /* sticky : l'en-tête reste dans le flux (le contenu commence dessous,
+     quelle que soit sa hauteur) et reste collé en haut au défilement. */
+  .entete-transparente {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    color: var(--color-encre);
+  }
+
+  /* Accueil seulement : l'en-tête sort du flux pour se poser sur la vidéo */
+  .entete-transparente--video {
+    position: fixed;
+    inset-inline: 0;
+  }
+
+  /* Le fond est porté par un pseudo-élément pour pouvoir l'estomper */
+  .entete-transparente::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-fond);
+    transition: opacity var(--duree-entete) var(--ease-entete);
+  }
+
+  /* > * : la requête de style ci-dessous lit --defile sur l'en-tête, donc
+     elle ne peut viser que ses descendants (ici son unique conteneur). */
+  .entete-transparente > * {
+    transition: color var(--duree-entete) var(--ease-entete);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .entete-transparente {
+      animation: entete-defile linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 calc(var(--spacing) * 10);
+    }
+
+    @container style(--defile: 0) {
+      .entete-transparente::before {
+        opacity: 0;
+      }
+      /* Sur la vidéo : mêmes couleurs que .zone-sombre (texte blanc, focus lime) */
+      .entete-transparente--video > * {
+        --color-encre: var(--palette-blanc);
+        --color-focus: var(--palette-lime);
+        color: var(--color-encre);
+      }
+    }
+  }
+
+  @keyframes entete-defile {
+    from {
+      --defile: 0;
+    }
+    to {
+      --defile: 1;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Fiche activité — CSS natif.
+     La photo couvre toute la fenêtre (position: fixed). Un voile flou
+     (backdrop-filter) couvre la colonne de texte puis s'estompe vers la
+     droite grâce à un masque en dégradé : la photo reste nette à droite.
+     Mobile : le voile couvre toute la largeur (le texte occupe tout l'écran).
+     ------------------------------------------------------------------------ */
+  .fiche {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .fiche__image {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .fiche__voile {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: color-mix(in srgb, var(--color-fond) 85%, transparent);
+    backdrop-filter: blur(var(--blur-fiche));
+
+    @variant md {
+      mask-image: linear-gradient(to right, black 45%, transparent 75%);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Carrousel incurvé — CSS natif (pas de Tailwind), piloté par js/main.js
+     Le JS écrit --decalage sur chaque carte : 0 au centre, -1/+1 pour les
+     voisines… Le CSS en déduit la rotation : les cartes du bord tournent vers
+     l'utilisateur, ce qui donne l'effet « cylindre » de la maquette.
+     ------------------------------------------------------------------------ */
+  .carrousel {
+    position: relative;
+
+    @variant md {
+      --carrousel-carte: 17rem;
+    }
+  }
+
+  .carrousel__piste {
+    position: relative; /* référence pour offsetLeft des cartes */
+    display: flex;
+    gap: calc(var(--spacing) * 4);
+    margin: 0;
+    padding-block: calc(var(--spacing) * 10);
+    padding-inline: calc(50% - var(--carrousel-carte) / 2);
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    perspective: var(--carrousel-perspective);
+  }
+
+  /* Chaque carte porte aussi une classe .activite-<slug> : --color-activite */
+  .carrousel__carte {
+    --decalage: 0;
+    position: relative;
+    isolation: isolate; /* la photo et le voile restent sous le texte */
+    display: flex;
+    flex: 0 0 var(--carrousel-carte);
+    flex-direction: column;
+    justify-content: flex-end;
+    aspect-ratio: 3 / 4;
+    padding: calc(var(--spacing) * 5);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-sombre);
+    color: var(--color-sur-sombre);
+    box-shadow: var(--shadow-carte);
+    scroll-snap-align: center;
+    transform: rotateY(calc(var(--decalage) * var(--carrousel-angle) * -1));
+    transform-origin: center;
+    border: var(--carrousel-bordure) solid transparent;
+    background-clip: padding-box; /* le fond noir ne déborde pas sous la bordure */
+    transition: border-color var(--default-transition-duration) var(--ease-doux);
+  }
+
+  /* Carte active (au centre, posée par le JS) : bordure à la couleur de la carte */
+  .carrousel__carte[data-active] {
+    border-color: var(--color-activite);
+  }
+
+  /* Photo plein cadre, sous un voile noir dégradé qui garantit le contraste du texte */
+  .carrousel__image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+  .carrousel__carte::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-sombre) 90%, transparent) 35%,
+      transparent 75%
+    );
+  }
+
+  .carrousel__numero {
+    position: absolute;
+    inset-block-start: calc(var(--spacing) * 4);
+    inset-inline-start: calc(var(--spacing) * 4);
+    padding-inline: calc(var(--spacing) * 3);
+    border-radius: var(--radius-full);
+    background-color: var(--color-activite);
+    color: var(--color-sur-activite);
+    font-family: var(--font-titre);
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+  }
+
+  .carrousel__titre {
+    margin: 0;
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
+  }
+
+  .carrousel__info {
+    margin-block: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+    font-size: var(--text-sm);
+  }
+
+  /* Le lien couvre toute la carte (zone cliquable large) sans div cliquable */
+  .carrousel__lien {
+    font-weight: 700;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .carrousel__lien::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  /* Le focus du lien est reporté sur toute la carte (sa zone cliquable).
+     :has(:focus-visible) : seulement au clavier, pas au clic souris. */
+  .carrousel__lien:focus-visible {
+    outline: none;
+  }
+  .carrousel__carte:has(.carrousel__lien:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
+  .carrousel__commandes {
+    display: flex;
+    justify-content: center;
+    gap: calc(var(--spacing) * 3);
+  }
+
+  .carrousel__bouton {
+    display: grid;
+    place-items: center;
+    inline-size: calc(var(--spacing) * 12);
+    block-size: calc(var(--spacing) * 12);
+    border: 2px solid var(--color-encre);
+    border-radius: var(--radius-full);
+    background-color: var(--color-fond);
+    color: var(--color-encre);
+    font-size: var(--text-xl);
+    cursor: pointer;
+    transition: background-color var(--default-transition-duration) var(--ease-doux);
+  }
+  .carrousel__bouton:hover {
+    background-color: var(--color-accent);
+    color: var(--color-sur-accent);
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "ateliervelo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site vitrine d'un atelier vélo associatif — projet CSS & IA (Tailwind CSS v4)",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/styles.css -o ./dist/styles.css --watch",
+    "build": "tailwindcss -i ./src/styles.css -o ./dist/styles.css --minify",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5"
+  }
+}
