@@ -111,6 +111,9 @@
   --carrousel-perspective: 60rem;
   --carrousel-angle: 16deg;
   --carrousel-bordure: 4px;
+
+  /* Fiche activité */
+  --blur-fiche: 1rem;
 }
 
 /* Variable animable (typée) : lue par l'en-tête de l'accueil, voir @layer components */
@@ -258,6 +261,41 @@
     }
     to {
       --defile: 1;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Fiche activité — CSS natif.
+     La photo couvre toute la fenêtre (position: fixed). Un voile flou
+     (backdrop-filter) couvre la colonne de texte puis s'estompe vers la
+     droite grâce à un masque en dégradé : la photo reste nette à droite.
+     Mobile : le voile couvre toute la largeur (le texte occupe tout l'écran).
+     ------------------------------------------------------------------------ */
+  .fiche {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .fiche__image {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .fiche__voile {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: color-mix(in srgb, var(--color-fond) 85%, transparent);
+    backdrop-filter: blur(var(--blur-fiche));
+  }
+
+  @media (width >= 48rem) {
+    .fiche__voile {
+      mask-image: linear-gradient(to right, black 45%, transparent 75%);
     }
   }
 

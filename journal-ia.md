@@ -19,6 +19,7 @@
 | 10/12 | Séparer l'inscription du détail | Claude Code | Demande client | Nouvelle page inscription.html, bouton depuis le détail, liens mis à jour | à remplir | | (ce commit) |
 | 10/12 | Une fiche par activité | Claude Code | Demande client + liste des 4 activités | 4 pages au même gabarit, liens depuis le carrousel et l'accueil ; titre trop large à 360 px corrigé | à remplir | | (ce commit) |
 | 10/12 | Photos des 4 activités | Claude Code | 4 photos fournies | Converties en WebP (≤ 96 Ko), cartes du carrousel en photo + voile dégradé, photo sur chaque fiche avec texte alternatif | à remplir | | (ce commit) |
+| 10/12 | Fiche : photo en fond + fondu flou à gauche | Claude Code | Demande client | CSS natif (position fixed, backdrop-filter, mask-image) ; bug : la photo masquait l'en-tête, corrigé (en-tête en z-index) | à remplir | | (ce commit) |
 | 10/12 | Mentions légales + accessibilité | Claude Code | Énoncé | Contenus à compléter (`[À COMPLÉTER]`) | à remplir | | ad93d4d |
 
 ## 2. Trois moments clés

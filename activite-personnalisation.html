@@ -27,7 +27,7 @@
       >Aller au contenu</a
     >
 
-    <header class="border-b border-contour bg-fond text-encre">
+    <header class="relative z-10 border-b border-contour bg-fond text-encre">
       <div
         class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3"
       >
@@ -104,31 +104,42 @@
     </header>
 
     <main class="flex-1" id="contenu">
-      <nav class="mx-auto max-w-6xl px-4 pt-6 text-sm" aria-label="Fil d'Ariane">
-        <ol class="flex flex-wrap gap-2">
-          <li>
-            <a class="underline underline-offset-4" href="index.html">Accueil</a>
-            <span aria-hidden="true">/</span>
-          </li>
-          <li>
-            <a class="underline underline-offset-4" href="activites.html">Activités</a>
-            <span aria-hidden="true">/</span>
-          </li>
-          <li aria-current="page">Ateliers personnalisation</li>
-        </ol>
-      </nav>
+      <div class="fiche">
+        <!-- Photo de l'activité en fond de toute la page + voile flou côté texte (CSS natif : .fiche__*) -->
+        <img
+          class="fiche__image"
+          src="assets/images/personnalisation.webp"
+          alt=""
+          width="900"
+          height="1200"
+        />
+        <div class="fiche__voile"></div>
 
-      <!-- [À COMPLÉTER] horaires et détails pratiques réels -->
-      <article class="mx-auto max-w-6xl px-4 pt-10" aria-labelledby="titre-activite">
-        <p class="inline-block rounded-full bg-accent px-4 py-1 text-sm font-bold text-sur-accent">
-          Gratuit pour les membres
-        </p>
-        <h1 class="mt-4 text-3xl sm:text-4xl md:text-5xl" id="titre-activite">
-          Ateliers personnalisation
-        </h1>
+        <nav class="mx-auto max-w-6xl px-4 pt-6 text-sm" aria-label="Fil d'Ariane">
+          <ol class="flex flex-wrap gap-2">
+            <li>
+              <a class="underline underline-offset-4" href="index.html">Accueil</a>
+              <span aria-hidden="true">/</span>
+            </li>
+            <li>
+              <a class="underline underline-offset-4" href="activites.html">Activités</a>
+              <span aria-hidden="true">/</span>
+            </li>
+            <li aria-current="page">Ateliers personnalisation</li>
+          </ol>
+        </nav>
 
-        <div class="mt-8 grid gap-10 md:grid-cols-3">
-          <div class="space-y-4 md:col-span-2">
+        <!-- [À COMPLÉTER] dates et détails pratiques réels -->
+        <article class="mx-auto max-w-6xl px-4 pt-10 pb-16" aria-labelledby="titre-activite">
+          <div class="max-w-xl space-y-4">
+            <p
+              class="inline-block rounded-full bg-accent px-4 py-1 text-sm font-bold text-sur-accent"
+            >
+              Gratuit pour les membres
+            </p>
+            <h1 class="text-3xl sm:text-4xl md:text-5xl" id="titre-activite">
+              Ateliers personnalisation
+            </h1>
             <p class="text-lg">
               Donnez un style unique à votre vélo : peinture, guidon, selle, accessoires ou montage
               sur mesure. On vous montre comment faire, vous repartez avec un vélo qui vous
@@ -144,51 +155,46 @@
             <p>
               Votre vélo et vos idées. Les pièces neuves que vous choisissez restent à votre charge.
             </p>
+
+            <section class="@container pt-6" aria-labelledby="titre-infos">
+              <div class="rounded-lg bg-surface p-6 shadow-carte">
+                <h2 class="text-2xl" id="titre-infos">Infos pratiques</h2>
+                <dl class="mt-4 grid gap-4 @sm:grid-cols-2">
+                  <div>
+                    <dt class="text-sm text-encre-douce">Le prochain</dt>
+                    <dd class="font-bold">
+                      <time datetime="2026-12-16T18:00">Mercredi 16 décembre, 18&nbsp;h</time>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt class="text-sm text-encre-douce">Durée</dt>
+                    <dd class="font-bold">1 à 3 séances</dd>
+                  </div>
+                  <div>
+                    <dt class="text-sm text-encre-douce">Où</dt>
+                    <dd class="font-bold">À l'atelier</dd>
+                  </div>
+                  <div>
+                    <dt class="text-sm text-encre-douce">Places</dt>
+                    <dd class="font-bold">6 par séance</dd>
+                  </div>
+                  <div>
+                    <dt class="text-sm text-encre-douce">Tarif</dt>
+                    <dd class="font-bold">Gratuit une fois inscrit</dd>
+                  </div>
+                </dl>
+                <a class="btn btn-primaire mt-6 w-full" href="inscription.html">S'inscrire</a>
+              </div>
+            </section>
+
+            <p class="pt-6">
+              <a class="font-bold underline underline-offset-4" href="activites.html"
+                ><span aria-hidden="true">←</span> Toutes les activités</a
+              >
+            </p>
           </div>
-
-          <aside class="@container space-y-6" aria-labelledby="titre-infos">
-            <img
-              class="aspect-3/4 w-full rounded-lg object-cover shadow-carte"
-              src="assets/images/personnalisation.webp"
-              alt="Cadre de vélo de course peint à la main, motifs orange, violets et mouchetis"
-              width="600"
-              height="800"
-            />
-            <div class="rounded-lg bg-surface p-6">
-              <h2 class="text-2xl" id="titre-infos">Infos pratiques</h2>
-              <dl class="mt-4 grid gap-4 @xs:grid-cols-2">
-                <div>
-                  <dt class="text-sm text-encre-douce">Quand</dt>
-                  <dd class="font-bold">Mercredi, 18&nbsp;h&nbsp;–&nbsp;21&nbsp;h</dd>
-                </div>
-                <div>
-                  <dt class="text-sm text-encre-douce">Durée</dt>
-                  <dd class="font-bold">1 à 3 séances</dd>
-                </div>
-                <div>
-                  <dt class="text-sm text-encre-douce">Où</dt>
-                  <dd class="font-bold">À l'atelier</dd>
-                </div>
-                <div>
-                  <dt class="text-sm text-encre-douce">Places</dt>
-                  <dd class="font-bold">6 par séance</dd>
-                </div>
-                <div>
-                  <dt class="text-sm text-encre-douce">Tarif</dt>
-                  <dd class="font-bold">Gratuit une fois inscrit</dd>
-                </div>
-              </dl>
-              <a class="btn btn-primaire mt-6 w-full" href="inscription.html">S'inscrire</a>
-            </div>
-          </aside>
-        </div>
-
-        <p class="mt-12">
-          <a class="font-bold underline underline-offset-4" href="activites.html"
-            ><span aria-hidden="true">←</span> Toutes les activités</a
-          >
-        </p>
-      </article>
+        </article>
+      </div>
     </main>
 
     <footer class="mt-24 border-t border-contour bg-noir text-blanc">
